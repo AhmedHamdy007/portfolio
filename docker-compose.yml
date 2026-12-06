@@ -1,0 +1,37 @@
+services:
+  portfolio:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    image: ahmed-portfolio:local
+    restart: unless-stopped
+    scale: 3
+
+    networks:
+      - proxy
+
+    read_only: true
+
+    tmpfs:
+      - /tmp:size=32m,mode=1777
+
+    cap_drop:
+      - ALL
+
+    security_opt:
+      - no-new-privileges:true
+
+    pids_limit: 100
+    mem_limit: 256m
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  proxy:
+    external: true
+    name: proxy

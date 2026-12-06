@@ -1,0 +1,25 @@
+# Keep the Vercel upload under the Hobby plan's 100 MB CLI limit.
+# Vercel installs dependencies and builds dist/ itself.
+node_modules
+dist
+design
+.env
+.env.*
+!.env.example
+
+# Source/original assets the site never loads (kept locally, not deployed)
+public/models/a_windy_day.glb
+public/models/wandering_asteroids_of_andromeda.glb
+public/models/low_poly_crystal_game_ready_asset.glb
+public/models/need_some_space.glb
+public/models/*-old.glb
+
+public/moments/*.NEF
+public/moments/*.nef
+public/moments/*.HEIC
+public/moments/*.heic
+public/moments/DSC*
+public/moments/IMG_*
+public/moments/Screenshot*
+public/moments/compresskaru_poster_*
+public/moments/3.jpg
